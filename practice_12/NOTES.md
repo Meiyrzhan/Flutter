@@ -1,0 +1,44 @@
+# Practice 12 — Survive a Restart
+
+## Package verdicts
+
+Pub.dev review (25 November 2026; release months approximate where the site gives relative dates). All six have issue trackers and recently published releases; exact open-issue counts and recent commit comparisons were not independently checked, so record those after visiting each repository's Issues and Commits pages.
+
+- [shared_preferences](https://pub.dev/packages/shared_preferences): verified flutter.dev publisher, October 2026 (2.5.6), Android/iOS/Linux/macOS/Web/Windows, 160 points, Flutter and federated platform implementations, BSD-3-Clause; active release but issue/commit comparison pending.
+- [flutter_secure_storage](https://pub.dev/packages/flutter_secure_storage): verified publisher steenbakker.dev, approximately September 2026 (11.2.0), Android/iOS/Linux/macOS/Web/Windows, 160 points, Flutter/meta and platform implementations, BSD-3-Clause; active release but issue/commit comparison pending.
+- [path_provider](https://pub.dev/packages/path_provider): verified flutter.dev, approximately June 2026 (2.1.6), Android/iOS/Linux/macOS/Windows, 160 points, Flutter and platform implementations, BSD-3-Clause; issue/commit comparison pending.
+- [image_picker](https://pub.dev/packages/image_picker): verified flutter.dev, October 2026 (1.2.4), Android/iOS/Linux/macOS/Web/Windows, 160 points, Flutter and federated image picker implementations, Apache-2.0/BSD-3-Clause; active release but issue/commit comparison pending (desktop camera requires an additional delegate).
+- [permission_handler](https://pub.dev/packages/permission_handler): verified baseflow.com, approximately September 2026 (13.0.2), Android/iOS/Web/Windows, 160 points, Flutter/meta and platform implementations, MIT; active release but issue/commit comparison pending (no Linux permission implementation).
+- [url_launcher](https://pub.dev/packages/url_launcher): verified flutter.dev, October 2026 (6.3.3), Android/iOS/Linux/macOS/Web/Windows, 160 points, Flutter and federated platform implementations, BSD-3-Clause; active release but issue/commit comparison pending.
+
+## Versions
+
+`http: ^1.2.0` accepts stable versions >=1.2.0 and <2.0.0, including 1.2.0, 1.6.0 and other 1.x versions at least 1.2.0; it refuses 1.1.9 and 2.0.0. Exact `1.2.0` accepts only that version. The lockfile records the exact resolved dependencies so app builds use reproducible versions. Commit pubspec.lock.
+
+- Resolved http version in pubspec.lock: [fill after pub get]
+- `flutter pub outdated`: [fill package, current, resolvable/latest, reason for constraint]
+- Exact-pin experiment: [run locally, restore caret]
+
+## Storage
+
+Preferences store non-secret settings. Legacy Android SharedPreferences stores XML in app-private storage; the default SharedPreferencesAsync backend uses DataStore Preferences instead, and iOS uses NSUserDefaults/plist. These are not secure token storage. A privileged/rooted process, certain backups or a debugging connection with suitable access could expose the contents; ordinary apps cannot normally read another app's private data. Secure storage uses the OS's protected storage (Keychain / Android Keystore-backed encryption / Linux Secret Service). iOS Keychain items may survive uninstall and reinstall; Android keys tied to the device credential or biometric settings may become invalid when the lock screen is removed or changed, depending on key configuration. Never print tokens or store them in ordinary preferences. This is a fake login, not real authentication.
+
+The list lives in a practice_12 subdirectory of Application Documents as users.json. The folder is namespaced because Linux Documents can be shared across applications. Temporary storage can be cleared by the OS; Documents is used for persistence. The avatar is copied into Documents and its path is stored in preferences.
+
+## Permission answers
+
+On modern Android (11+) denying twice can cause later requests to be permanently denied; the app shows its own dialog and offers Open settings. On iOS the first denial generally prevents the system prompt from appearing again; users must change it in Settings. The additional Photos state is limited access (selected photos only); restricted can also mean parental/device policy. Canceling the picker returns null, which is handled. Desktop Linux has no mobile permission dialog: the camera button explains this and gallery selection is available.
+
+## Local verification (fill in after testing)
+
+- Settings and city after restart:
+- Login persists and sign-out removes token:
+- Authorization header seen in DevTools (do not share real credentials):
+- Offline cached list and Retry:
+- Cold offline without saved cache:
+- Avatar persists after restart:
+- Android camera denial / permanently denied / Open settings:
+- Links:
+- `flutter analyze` and `flutter test`:
+
+Required evidence: screenshot_offline_banner.png and screenshot_permission_dialog.png. Commit genuine screenshots, not mockups.
